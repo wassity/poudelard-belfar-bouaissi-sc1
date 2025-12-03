@@ -93,12 +93,7 @@ def demander_nombre(message, min_val=None, max_val=None):
             return nombre
 
 
-# --- Test du code (basé sur l'exemple de l'image) ---
-if __name__ == "__main__":
-    choix = demander_nombre("Niveau de courage (1-10) : ", 1, 10)
-    # Note : Le dernier print ci-dessous simule l'affichage final après le retour de la fonction
-    print(f"Niveau de courage (1-10) : {choix}")
+
 
 if __name__ == '__main__':
-    print(demander_texte('entre'))
     print(demander_choix('entre',['oui', 'non'])
