@@ -1,0 +1,1 @@
+def initialiser_personnage(nom, prenom, attributs) :

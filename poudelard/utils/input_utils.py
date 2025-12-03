@@ -27,5 +27,4 @@ def demander_choix(message, options) :
 
 
 if __name__ == '__main__':
-    print(demander_texte('entre'))
     print(demander_choix('entre',['oui', 'non'])
