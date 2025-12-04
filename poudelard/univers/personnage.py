@@ -36,8 +36,16 @@ toutes les nouvelles informations qui pourraient être ajoutées au personnage a
     print(joueur['Attributs']['ambition'])
 
 def modifier_argent(joueur, montant):
+    '''Cette fonction reçoit un entier positif ou négatif (le paramètre montant) et l’ajoute au montant
+    d’argent actuel du personnage du joueur'''
     joueur['Argent'] = joueur['Argent'] + montant
     return joueur
+
+def ajouter_objet(joueur, cle, objet):
+    '''Cette fonction ajoute un objet à la liste correspondant au champ indiqué par le paramètre cle
+    dans le dictionnaire joueur. Le paramètre cle peut être "Inventaire" ou "Sortilèges". L’objet est
+    passé sous forme de chaîne de caractères et est ajouté à la liste spécifiée. '''
+
 
 
 if __name__ == '__main__':
