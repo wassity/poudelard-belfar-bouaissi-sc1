@@ -45,8 +45,8 @@ def ajouter_objet(joueur, cle, objet):
     '''Cette fonction ajoute un objet à la liste correspondant au champ indiqué par le paramètre cle
     dans le dictionnaire joueur. Le paramètre cle peut être "Inventaire" ou "Sortilèges". L’objet est
     passé sous forme de chaîne de caractères et est ajouté à la liste spécifiée. '''
-
-
+    joueur[cle].append(objet)
+    return joueur
 
 if __name__ == '__main__':
 
@@ -63,4 +63,7 @@ if __name__ == '__main__':
     '''
     '''
     print(modifier_argent(joueur, -2))
+    '''
+    '''
+    print(ajouter_objet(joueur, 'Inventaire','hiuihjh'))
     '''
