@@ -46,7 +46,6 @@ def ajouter_objet(joueur, cle, objet):
     dans le dictionnaire joueur. Le paramètre cle peut être "Inventaire" ou "Sortilèges". L’objet est
     passé sous forme de chaîne de caractères et est ajouté à la liste spécifiée. '''
     joueur[cle].append(objet)
-
     return joueur
 
 if __name__ == '__main__':
