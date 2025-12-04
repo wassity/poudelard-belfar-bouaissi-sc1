@@ -35,10 +35,13 @@ toutes les nouvelles informations qui pourraient être ajoutées au personnage a
     printe( ' - ambition : ',0)
     print(joueur['Attributs']['ambition'])
 
-
+def modifier_argent(joueur, montant):
+    joueur['Argent'] = joueur['Argent'] + montant
+    return joueur
 
 
 if __name__ == '__main__':
+
     joueur = {
         "Nom": 'babab',
         "Prenom": 'ferhat',
@@ -47,4 +50,9 @@ if __name__ == '__main__':
         "Sortilèges": ['bliblablou'],
         "Attributs": {'courage':8,'intelligence':4,'loyauté':6,'ambition':5},
     }
+    '''
     afficher_personnage(joueur)
+    '''
+    '''
+    print(modifier_argent(joueur, -2))
+    '''
