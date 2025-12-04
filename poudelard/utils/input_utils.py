@@ -1,6 +1,7 @@
 import sys
 import time
 import json
+import random
 
 def demander_texte(message) :
     ''' la fonction prend un message en argument et l'adresse a l'utilisateur pour recuperer sa reponse
@@ -80,12 +81,14 @@ def load_fichier(chemin_fichier):
         contenu = json.load(fichier)
     return contenu
 
-def printe(texte, delai=0.05):
+def printe(texte,t):
+    if t == 1:
+        texte += "\n"
     for caractere in texte:
         sys.stdout.write(caractere)
         sys.stdout.flush()
-        time.sleep(delai)
-    sys.stdout.write('\n')
+        t=[0.01,0.05,0.03,0.08,0.06]
+        time.sleep(random.choice(t))
 
 if __name__ == '__main__':
     print()
