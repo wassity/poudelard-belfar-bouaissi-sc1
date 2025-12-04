@@ -100,7 +100,6 @@ def printe(texte, delai=0.05):
         sys.stdout.write(caractere)
         sys.stdout.flush()
         time.sleep(delai)
-
     sys.stdout.write('\n')
 
 if __name__ == '__main__':
