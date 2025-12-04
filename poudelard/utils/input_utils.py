@@ -1,5 +1,6 @@
 import sys
 import time
+import json
 
 def demander_texte(message) :
     ''' la fonction prend un message en argument et l'adresse a l'utilisateur pour recuperer sa reponse
@@ -68,6 +69,17 @@ def demander_nombre(message, min_val=None, max_val=None):
 
     return int(nombre)
 
+def load_fichier(chemin_fichier):
+    """
+    Cette fonction prend en paramètre le chemin du fichier, l’ouvre en mode lecture (avec l’encodage
+    UTF-8 pour bien gérer les caractères spéciaux), lit son contenu au format JSON grâce à
+    json.load(), puis renvoie les données sous forme de dictionnaire Python ou de liste, selon la
+    structure du fichier JSON
+    """
+    with open(chemin_fichier, "r", encoding='utf-8') as fichier:
+        contenu = json.load(fichier)
+    return contenu
+
 def printe(texte, delai=0.05):
     for caractere in texte:
         sys.stdout.write(caractere)
@@ -76,5 +88,10 @@ def printe(texte, delai=0.05):
     sys.stdout.write('\n')
 
 if __name__ == '__main__':
-    x = demander_nombre("Choisissez un nombre (1-10): ")
-    print(x)
+    print()
+    #x = demander_nombre("Choisissez un nombre (1-10): ")
+    #print(x)
+    x = load_fichier("../data/inventaire.json")
+    print(type(x))
+
+
