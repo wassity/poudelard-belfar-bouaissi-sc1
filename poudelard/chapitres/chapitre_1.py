@@ -50,9 +50,115 @@ def rencontrer_hagrid(personnage):
     elif choix == "Non":
         printe("Hagrid insiste gentiment et vous entraîne quand même avec lui!", 1)
 
+def acheter_fournitures(personnage):
+    GRAS = '\033[1m'
+    RESET = '\033[0m'
+    inventaire = load_fichier("../data/inventaire.json")
+
+    printe(f"{GRAS}Bienvenue sur le Chemin de Traverse !{RESET}", 1)
+    print()
+    printe("Catalogue des objets disponibles :", 1)
+
+    for objet in inventaire:
+        printe(f"{objet}. {inventaire[objet][0]} - {inventaire[objet][1]} galions", 1)
+
+    objets_obligatoires = [inventaire["1"], inventaire["2"], inventaire["4"]]
+    somme_objets_obligatoires = 0
+    for objet in objets_obligatoires:
+        somme_objets_obligatoires += objet[1]
+
+    while personnage["Argent"] >= somme_objets_obligatoires and len(objets_obligatoires) > 0:
+        print()
+        print()
+
+        printe(f"Vous avez {personnage["Argent"]} galions", 1)
+        printe(f"{GRAS}Objets obligatoires restants à acheter : {RESET}", 0)
+        for i in range(len(objets_obligatoires)):
+            if i == len(objets_obligatoires) - 1:
+                printe(f"{GRAS}{objets_obligatoires[i][0]}{RESET}", 1)
+            else:
+                printe(f"{GRAS}{objets_obligatoires[i][0]}, {RESET}", 0)
+
+        nombre_objet_achete = demander_nombre("Entrez le numéro de l'objet à acheter : ", 1, 8)
+        while inventaire[str(nombre_objet_achete)][1] > personnage["Argent"]:
+            printe("Trop cher !", 1)
+            nombre_objet_achete = demander_nombre("Entrez le numéro de l'objet à acheter : ", 1, 8)
+
+        objet_achete = inventaire[str(nombre_objet_achete)]
+        printe(f"Vous avez acheté : {objet_achete[0]} (-{objet_achete[1]} galions).", 1)
+
+        modifier_argent(personnage, -objet_achete[1])
+        ajouter_objet(personnage, "Inventaire", objet_achete[0])
+
+        if objet_achete in objets_obligatoires:
+            objets_obligatoires.remove(objet_achete)
+
+        somme_objets_obligatoires = 0
+        for objet in objets_obligatoires:
+            somme_objets_obligatoires += objet[1]
+
+    print()
+    print()
+
+    if len(objets_obligatoires) > 0:
+        printe(f"Vous avez {personnage["Argent"]} galions", 1)
+        printe("Vous n'avez plus d'argent et vous n'avez pas séléctionné tous les objets obligatoires. Perdu !", 1)
+        exit()
+    elif personnage["Argent"] < 5:
+        printe(f"Vous avez {personnage["Argent"]} galions", 1)
+        printe("Vous n'avez plus assez d'argent pour acheter quoi que ce soit. Perdu !", 1)
+        exit()
+    else:
+        printe(f"{GRAS}Tous les objets obligatoires ont été achetés !{RESET}", 1)
+
+    print()
+    print()
+
+    animaux = {
+        "1" : ["Chouette", 20],
+        "2": ["Chat", 15],
+        "3": ["Rat", 10],
+        "4": ["Crapaud", 5]
+    }
+
+    printe(f"{GRAS}Il est temps de choisir votre animal de compagnie pour Poudlard !{RESET}", 1)
+    printe(f"Vous avez {personnage["Argent"]} galions", 1)
+    printe(f"Voici les animaux disponibles :", 1)
+
+    for animal in animaux:
+        printe(f"{animal}. {animaux[animal][0]} - {animaux[animal][1]} galions", 1)
+    printe("Quel animal voulez-vous ?", 1)
+
+    nombre_choix_animal = demander_nombre("Votre choix : ", 1, 4)
+    while animaux[str(nombre_choix_animal)][1] > personnage["Argent"]:
+        printe("Trop cher !", 1)
+        nombre_choix_animal = demander_nombre("Votre choix : ", 1, 4)
+
+    choix_animal = animaux[str(nombre_choix_animal)]
+    printe(f"Vous avez acheté : {choix_animal[0]} (-{choix_animal[1]} galions).", 1)
+
+    modifier_argent(personnage, -choix_animal[1])
+    ajouter_objet(personnage, "Inventaire", choix_animal[0])
+
+    printe(f"Tous les objets obligatoires ont été achetés avec succès ! {GRAS}Voici votre inventaire final :{RESET}", 1)
+    afficher_personnage(personnage)
+
+
+
+
 if __name__ == "__main__":
     print("", end="") #NE PAS LE METTRE EN COMMENTAIRE
     # introduction()
     # joueur = creer_personnage()
     # recevoir_lettre()
     # rencontrer_hagrid(joueur)
+    joueur = {
+        "Nom": "Blabla",
+        "Prenom": "Glagla",
+        "Argent": 100,
+        "Inventaire": [],
+        "Sortilèges": [],
+        "Attributs": {"courage" : 2, "intelligence" : 5, "loyauté" : 2, "ambition" : 2}
+    }
+
+    # acheter_fournitures(joueur)
