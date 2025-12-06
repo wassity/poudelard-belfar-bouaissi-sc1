@@ -3,7 +3,7 @@ import time
 import json
 import random
 
-def demander_texte(message) :
+def demander_texte(message):
     ''' la fonction prend un message en argument et l'adresse a l'utilisateur pour recuperer sa reponse
     et verifie qu'il ne sagit pas d'une reponse vide ou d'un espace '''
     resultat = str(input(message))
@@ -12,12 +12,12 @@ def demander_texte(message) :
         resultat = str(input(message))
     return resultat
 
-def demander_choix(message, options) :
+def demander_choix(message, options):
     '''La fonction affiche une liste d'options numérotées à l'utilisateur et lui demande de faire un choix.
     Elle assure la validation de la saisie : si l'entrée n'est pas numérique ou est hors de l'intervalle des options proposées,
     elle redemande le choix jusqu'à ce qu'une réponse correcte soit fournie.
     Une fois la saisie validée, la fonction retourne la valeur choisie.'''
-    print(message)
+    printe(message, 1)
     j=1
     for i in range (len(options)) :
         print(j,' . ', options[i])
@@ -34,10 +34,11 @@ def demander_nombre(message, min_val=None, max_val=None):
     est_nombre_valide = False
 
     while est_nombre_valide == False:
-        nombre = input(message).strip()
+        printe(message, 0)
+        nombre = input().strip()
         est_format_valide = True
         if nombre == "": #cas d'une réponse vide
-            print("Veuillez saisir quelque chose...")
+            printe("Veuillez saisir quelque chose...", 1)
             est_format_valide = False
         elif nombre == "-": #cas d'une réponse  signe moins
             est_format_valide = False
@@ -51,17 +52,17 @@ def demander_nombre(message, min_val=None, max_val=None):
                     est_format_valide = False
 
         if est_format_valide == False: #Pour demander à l'utilisateur de renseigner des chiffres
-            print("Veuillez saisir uniquement des chiffres !")
+            printe("Veuillez saisir uniquement des chiffres !", 1)
 
         # Vérifier si la valeur est dans les bornes
         if est_format_valide == True:
             if min_val is not None:
                 if int(nombre) < min_val:
-                    print("La valeur saisie est trop petite !")
+                    printe("La valeur saisie est trop petite !", 1)
                     est_format_valide = False
             if max_val is not None:
                 if int(nombre) > max_val:
-                    print("La valeur saisie est trop grande !")
+                    printe("La valeur saisie est trop grande !", 1)
                     est_format_valide = False
 
         # Si notre variable nombre survit à tous les tests précédents, elle mérite bien d'etre embauchée en tant qu'integer
