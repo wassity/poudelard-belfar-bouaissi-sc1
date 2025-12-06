@@ -32,7 +32,8 @@ def creer_personnage():
 def recevoir_lettre():
     printe("Une chouette traverse la fenêtre et vous apporte une lettre scellée du sceau de Poudlard...", 1)
     printe("« Cher élève,\nNous avons le plaisir de vous informer que vous avez été admis à l’école de sorcellerie de Poudlard ! »", 1)
-    choix = demander_choix("Souhaitez-vous accepter cette invitation et partir pour Poudlard ?", ["Oui, bien sûr !", "Non, je préfère rester avec l’oncle Vernon..."])
+    choix = demander_choix("Souhaitez-vous accepter cette invitation et partir pour Poudlard ?",
+                           ["Oui, bien sûr !", "Non, je préfère rester avec l’oncle Vernon..."])
     print()
     if choix == "Non, je préfère rester avec l’oncle Vernon...":
         printe("Vous déchirez la lettre, l’oncle Vernon pousse un cri de joie:", 1)
@@ -40,8 +41,18 @@ def recevoir_lettre():
         printe("Vous rejoignez l'EFREI à la place, le monde magique ne saura jamais que vous existiez... Fin du jeu.", 1)
         exit()
 
+def rencontrer_hagrid(personnage):
+    printe(f"Hagrid : 'Salut {personnage["Prenom"]} ! Je suis venu t’aider à faire tes achats sur le Chemin de Traverse.'", 1)
+    choix = demander_choix("Voulez-vous suivre Hagrid ?",
+                           ["Oui", "Non"])
+    if choix == "Oui":
+        printe("Vous suivez Hagrid.", 1)
+    elif choix == "Non":
+        printe("Hagrid insiste gentiment et vous entraîne quand même avec lui!", 1)
+
 if __name__ == "__main__":
     print("", end="") #NE PAS LE METTRE EN COMMENTAIRE
     # introduction()
-    # creer_personnage()
+    # joueur = creer_personnage()
     # recevoir_lettre()
+    # rencontrer_hagrid(joueur)
