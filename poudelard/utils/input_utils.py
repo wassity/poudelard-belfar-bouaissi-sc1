@@ -20,7 +20,7 @@ def demander_choix(message, options):
     printe(message, 1)
     j=1
     for i in range (len(options)) :
-        print(j,' . ', options[i])
+        printe(f"{j} . {options[i]}", 1)
         j=j+1
     n = demander_nombre('Votre choix : ', 1, len(options))
     j=1
