@@ -34,8 +34,9 @@ def recevoir_lettre():
     printe("« Cher élève,\nNous avons le plaisir de vous informer que vous avez été admis à l’école de sorcellerie de Poudlard ! »", 1)
     choix = demander_choix("Souhaitez-vous accepter cette invitation et partir pour Poudlard ?",
                            ["Oui, bien sûr !", "Non, je préfère rester avec l’oncle Vernon..."])
-    print()
+
     if choix == "Non, je préfère rester avec l’oncle Vernon...":
+        print()
         printe("Vous déchirez la lettre, l’oncle Vernon pousse un cri de joie:", 1)
         printe("« EXCELLENT ! Enfin quelqu’un de NORMAL dans cette maison ! »", 1)
         printe("Vous rejoignez l'EFREI à la place, le monde magique ne saura jamais que vous existiez... Fin du jeu.", 1)
@@ -143,6 +144,21 @@ def acheter_fournitures(personnage):
     printe(f"Tous les objets obligatoires ont été achetés avec succès ! {GRAS}Voici votre inventaire final :{RESET}", 1)
     afficher_personnage(personnage)
 
+def lancer_chapitre_1():
+    introduction()
+    personnage = creer_personnage()
+    print()
+    recevoir_lettre()
+    print()
+    rencontrer_hagrid(personnage)
+    print()
+    acheter_fournitures(personnage)
+
+    GRAS = '\033[1m'
+    RESET = '\033[0m'
+    printe(f"\n{GRAS}Fin du Chapitre 1 ! Votre aventure commence à Poudlard...{RESET}", 1)
+
+    return personnage
 
 
 
@@ -151,14 +167,16 @@ if __name__ == "__main__":
     # introduction()
     # joueur = creer_personnage()
     # recevoir_lettre()
-    # rencontrer_hagrid(joueur)
+    """
     joueur = {
         "Nom": "Blabla",
         "Prenom": "Glagla",
         "Argent": 100,
         "Inventaire": [],
         "Sortilèges": [],
-        "Attributs": {"courage" : 2, "intelligence" : 5, "loyauté" : 2, "ambition" : 2}
+        "Attributs": {"courage": 2, "intelligence": 5, "loyauté": 2, "ambition": 2}
     }
-
+    """
+    # rencontrer_hagrid(joueur)
     # acheter_fournitures(joueur)
+    lancer_chapitre_1()
