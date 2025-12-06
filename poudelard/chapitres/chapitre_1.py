@@ -29,6 +29,19 @@ def creer_personnage():
 
     return joueur
 
+def recevoir_lettre():
+    printe("Une chouette traverse la fenêtre et vous apporte une lettre scellée du sceau de Poudlard...", 1)
+    printe("« Cher élève,\nNous avons le plaisir de vous informer que vous avez été admis à l’école de sorcellerie de Poudlard ! »", 1)
+    choix = demander_choix("Souhaitez-vous accepter cette invitation et partir pour Poudlard ?", ["Oui, bien sûr !", "Non, je préfère rester avec l’oncle Vernon..."])
+    print()
+    if choix == "Non, je préfère rester avec l’oncle Vernon...":
+        printe("Vous déchirez la lettre, l’oncle Vernon pousse un cri de joie:", 1)
+        printe("« EXCELLENT ! Enfin quelqu’un de NORMAL dans cette maison ! »", 1)
+        printe("Vous rejoignez l'EFREI à la place, le monde magique ne saura jamais que vous existiez... Fin du jeu.", 1)
+        exit()
+
 if __name__ == "__main__":
-    introduction()
-    creer_personnage()
+    print("", end="") #NE PAS LE METTRE EN COMMENTAIRE
+    # introduction()
+    # creer_personnage()
+    # recevoir_lettre()
