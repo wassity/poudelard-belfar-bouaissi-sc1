@@ -64,6 +64,24 @@ def ceremonie_repartition(joueur):
     printe("Le Choixpeau magique t’observe longuement avant de poser ses questions :", 1)
     printe("", 1)
     maison_attribuee = repartition_maison(joueur, questions)
+    printe("\nRésumé des scores :",1)
+    scores_maisons = {
+        "Gryffondor": 0,
+        "Serpentard": 0,
+        "Poufsouffle": 0,
+        "Serdaigle": 0
+    }
+    for attribut in joueur["Attributs"]:
+        if attribut == "courage":
+            scores_maisons["Gryffondor"] = joueur["Attributs"][attribut] * 2
+        elif attribut == "intelligence":
+            scores_maisons["Serdaigle"] = joueur["Attributs"][attribut] * 2
+        elif attribut == "loyauté":
+            scores_maisons["Poufsouffle"] = joueur["Attributs"][attribut] * 2
+        elif attribut == "ambition":
+            scores_maisons["Serpentard"] = joueur["Attributs"][attribut] * 2
+    for maison, points in scores_maisons.items():  # C'est ici que ça plantait
+        print(f"{maison} : {points} points")
     joueur['Maison'] = maison_attribuee
     printe(f"Le Choixpeau s’exclame : {maison_attribuee} !!!", 1)
     printe(f"Tu rejoins les élèves de {maison_attribuee} sous les acclamations !", 1)
@@ -102,4 +120,4 @@ if __name__ == '__main__':
         "Attributs": {'courage':8,'intelligence':4,'loyauté':6,'ambition':5},
     }
 
-    lancer_chapitre_2(joueur)
+    ceremonie_repartition(joueur)
