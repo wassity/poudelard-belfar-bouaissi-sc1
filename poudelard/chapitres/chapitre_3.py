@@ -64,6 +64,16 @@ def quiz_magie(joueur, chemin_fichier="../data/quiz_magie.json"):
 
     return score
 
+def lancer_chapitre_3(personnage, maisons):
+    apprendre_sorts(personnage)
+    print()
+    score = quiz_magie(joueur)
+    actualiser_points_maison(maisons, joueur["Maison"], score)
+    print()
+    printe(f"La maison actuellement en tête est : {afficher_maison_gagnante(maisons)}", 1)
+    print()
+    afficher_personnage(personnage)
+
 
 if __name__ == '__main__':
     joueur = {
@@ -73,6 +83,16 @@ if __name__ == '__main__':
         "Inventaire": ['babab'],
         "Sortilèges": [],
         "Attributs": {'courage': 8, 'intelligence': 4, 'loyauté': 6, 'ambition': 5},
+        "Maison" : "Serpentard",
     }
+
+    maisons = {
+        "Gryffondor": 0,
+        "Serpentard": 0,
+        "Poufsouffle": 0,
+        "Serdaigle": 0
+    }
+
     #apprendre_sorts(joueur)
     #quiz_magie(joueur)
+    lancer_chapitre_3(joueur, maisons)
