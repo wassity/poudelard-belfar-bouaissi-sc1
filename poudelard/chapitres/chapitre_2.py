@@ -37,6 +37,10 @@ def rencontrer_amis(joueur) :
         printe("— Drago : On se reverra...", 1)
     printe('Le train continue sa route. Le château de Poudlard se profile à l’horizon...\nTes choix semblent déjà en dire long sur ta personnalité !\nTes attributs mis à jour : ', 0)
     print(joueur['Attributs'])
+
+def mot_de_bienvenue():
+    printe("Le Professeur Dumbledore se lève de sa chaise en or pour prendre la parole :\nBienvenue ! Bienvenue pour une nouvelle année à Poudlard !\nAvant que nous commencions notre banquet, je voudrais dire\nquelques mots. Et les voici : Nigaud ! Grasdouble ! Bizarre ! Pincement !\nMerci ! ",1)
+    input("Appuyez sur Entrée pour continuer...")
 if __name__ == '__main__':
 
     joueur = {
@@ -47,4 +51,4 @@ if __name__ == '__main__':
         "Sortilèges": ['bliblablou'],
         "Attributs": {'courage':8,'intelligence':4,'loyauté':6,'ambition':5},
     }
-    rencontrer_amis(joueur)
+    mot_de_bienvenue()
