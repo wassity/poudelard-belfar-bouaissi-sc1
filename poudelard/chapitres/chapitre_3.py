@@ -1,0 +1,51 @@
+from poudelard.utils.input_utils import *
+from poudelard.univers.personnage import *
+from poudelard.univers.maison import *
+import random
+
+def apprendre_sorts(joueur, chemin_fichier = "../data/sorts.json"):
+    printe("Tu commences tes cours de magie à Poudlard...", 1)
+    sorts = load_fichier(chemin_fichier)
+
+    compteur_sorts = 0
+    utilitaire = 0
+    offensif = 0
+    defensif = 0
+
+    while compteur_sorts < 5:
+        sort = random.choice(sorts)
+        if sort["type"] == "Utilitaire" and utilitaire < 3 and sort not in joueur["Sortilèges"]:
+            joueur["Sortilèges"].append(sort)
+            printe(f"Tu viens d'apprendre le sortilège : {sort["nom"]} ({sort["type"]})", 1)
+            compteur_sorts += 1
+            utilitaire += 1
+            input("Appuyez sur Entrée pour continuer...")
+        elif sort["type"] == "Offensif" and offensif < 1 and sort not in joueur["Sortilèges"]:
+            joueur["Sortilèges"].append(sort)
+            printe(f"Tu viens d'apprendre le sortilège : {sort["nom"]} ({sort["type"]})", 1)
+            compteur_sorts += 1
+            offensif += 1
+            input("Appuyez sur Entrée pour continuer...")
+        elif sort["type"] == "Défensif" and defensif < 1 and sort not in joueur["Sortilèges"]:
+            joueur["Sortilèges"].append(sort)
+            printe(f"Tu viens d'apprendre le sortilège : {sort["nom"]} ({sort["type"]})", 1)
+            compteur_sorts += 1
+            defensif += 1
+            input("Appuyez sur Entrée pour continuer...")
+
+    printe("\nTu as terminé ton apprentissage de base à Poudlard !", 1)
+    printe("Voici les sortilèges que tu maîtrises désormais :\n", 1)
+
+    for sort in joueur["Sortilèges"]:
+        printe(f"- {sort["nom"]} ({sort["type"]}) : {sort["description"]}",1)
+
+if __name__ == '__main__':
+    joueur = {
+        "Nom": 'babab',
+        "Prenom": 'ferhat',
+        "Argent": 100,
+        "Inventaire": ['babab'],
+        "Sortilèges": [],
+        "Attributs": {'courage': 8, 'intelligence': 4, 'loyauté': 6, 'ambition': 5},
+    }
+    #apprendre_sorts(joueur)
