@@ -1,4 +1,3 @@
-from poudelard.utils.input_utils import *
 from poudelard.univers.personnage import *
 
 def introduction():
@@ -54,7 +53,7 @@ def rencontrer_hagrid(personnage):
 def acheter_fournitures(personnage):
     GRAS = '\033[1m'
     RESET = '\033[0m'
-    inventaire = load_fichier("../data/inventaire.json")
+    inventaire = load_fichier("data/inventaire.json")
 
     printe(f"{GRAS}Bienvenue sur le Chemin de Traverse !{RESET}", 1)
     print()

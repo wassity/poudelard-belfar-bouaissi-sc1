@@ -1,9 +1,7 @@
-from poudelard.utils.input_utils import *
-from poudelard.univers.personnage import *
 from poudelard.univers.maison import *
 import random
 
-def apprendre_sorts(joueur, chemin_fichier = "../data/sorts.json"):
+def apprendre_sorts(joueur, chemin_fichier = "data/sorts.json"):
     printe("Tu commences tes cours de magie à Poudlard...", 1)
     sorts = load_fichier(chemin_fichier)
 
@@ -39,7 +37,7 @@ def apprendre_sorts(joueur, chemin_fichier = "../data/sorts.json"):
     for sort in joueur["Sortilèges"]:
         printe(f"- {sort["nom"]} ({sort["type"]}) : {sort["description"]}",1)
 
-def quiz_magie(joueur, chemin_fichier="../data/quiz_magie.json"):
+def quiz_magie(joueur, chemin_fichier="data/quiz_magie.json"):
     printe("Bienvenue au quiz de magie de Poudlard !",1)
     printe("Réponds correctement aux 4 questions pour faire gagner des points à ta maison.\n", 1)
 
@@ -67,8 +65,8 @@ def quiz_magie(joueur, chemin_fichier="../data/quiz_magie.json"):
 def lancer_chapitre_3(personnage, maisons):
     apprendre_sorts(personnage)
     print()
-    score = quiz_magie(joueur)
-    actualiser_points_maison(maisons, joueur["Maison"], score)
+    score = quiz_magie(personnage)
+    actualiser_points_maison(maisons, personnage["Maison"], score)
     print()
     printe(f"La maison actuellement en tête est : {afficher_maison_gagnante(maisons)}", 1)
     print()

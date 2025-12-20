@@ -1,11 +1,9 @@
-from poudelard.utils.input_utils import *
-from poudelard.univers.personnage import *
 from poudelard.univers.maison import *
 
 def rencontrer_amis(joueur) :
     printe('Vous montez à bord du Poudlard Express. Le train démarre lentement en direction du Nord...\nUn garçon roux entre dans votre compartiment, l’air amical\n— Salut ! Moi c’est Ron Weasley. Tu veux bien qu’on s’assoie ensemble ?\nQue répondez-vous ?\n1. Bien sûr, assieds-toi !\n2. Désolé, je préfère voyager seul.',1)
-    a=input('Votre choix :')
-    if a==1:
+    a=input('Votre choix :').strip()
+    if a=='1':
         joueur['Attributs']['loyauté']+=1
         printe('Ron sourit : — Génial ! Tu verras, Poudlard, c’est incroyable !',1)
     else :
@@ -13,8 +11,8 @@ def rencontrer_amis(joueur) :
         printe("Ron : — Je comprend, pas grave on est dans la cabine d'à coté si tu veux passer !", 1)
 
     printe('Une fille entre ensuite, portant déjà une pile de livres\n— Bonjour, je m’appelle Hermione Granger. Vous avez déjà lu ‘Histoire de la Magie’ ?\nQue répondez-vous ?\n1. Oui, j’adore apprendre de nouvelles choses !\n2. Euh… non, je préfère les aventures aux bouquins.',1)
-    a = input('Votre choix :')
-    if a == 1:
+    a = input('Votre choix :').strip()
+    if a == '1':
         joueur['Attributs']['intelligence']+=1
         printe('— Hermione souriante : Enfin un jeune sorcier qui lis... Les autres ne connaissent même pas le bouquin de nom !', 1)
     else:
@@ -23,12 +21,12 @@ def rencontrer_amis(joueur) :
 
 
     printe('Puis un garçon blond entre avec un air arrogant.\n— Je suis Drago Malefoy. Mieux vaut bien choisir ses amis dès le départ, tu ne crois pas ?\nComment réagissez-vous ?\n1. Je lui serre la main poliment.\n2. Je l’ignore complètement.\n3. Je lui réponds avec arrogance.',1)
-    a = input('Votre choix :')
-    if a == 1:
+    a = input('Votre choix :').strip()
+    if a == '1':
         joueur['Attributs']['ambition'] += 1
         printe('— Drago retorqua : Enchanté !',
             1)
-    elif a == 2:
+    elif a == '2':
         joueur['Attributs']['loyauté'] += 1
         printe('— Drago : Drago fronce les sourcils, vexé. — Tu le regretteras !',
                1)
@@ -73,14 +71,14 @@ def ceremonie_repartition(joueur):
 
 def installation_salle_commune(joueur):
     nom_maison = joueur["Maison"]
-    donnees_maisons = load_fichier("../data/maisons.json")#ne pas oublier de remetre bien pour le main
+    donnees_maisons = load_fichier("data/maisons.json")#ne pas oublier de remetre bien pour le main
     if nom_maison in donnees_maisons:
         infos_maison = donnees_maisons[nom_maison]
         printe("Vous suivez les préfets à travers les couloirs du château...",1)
         input("Appuyez sur Entrée pour arriver devant l'entrée de la salle commune...")
         printe(infos_maison["description"],1)
         print(f"{infos_maison['message_installation']} ")
-        print(f"Les couleurs de votre maison : {infos_maison['couleurs']}")
+        print(f"Les couleurs de votre maison : {", ".join(infos_maison['couleurs'])}")
 
 
 def lancer_chapitre_2(personnage):
