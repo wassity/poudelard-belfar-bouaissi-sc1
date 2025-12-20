@@ -83,15 +83,14 @@ if __name__ == '__main__':
         )
     ]
 
-    """
+
     print(actualiser_points_maison(maisons, "Serdaigle", 8))
     print(actualiser_points_maison(maisons, "Poufsouffle", -3))
-    """
 
-    """
+
+
     print(afficher_maison_gagnante(maisons))
-    """
 
-    """
+
+
     print(repartition_maison(joueur, questions))
-    """

@@ -93,6 +93,4 @@ if __name__ == '__main__':
         "Serdaigle": 0
     }
 
-    #apprendre_sorts(joueur)
-    #quiz_magie(joueur)
     lancer_chapitre_3(joueur, maisons)

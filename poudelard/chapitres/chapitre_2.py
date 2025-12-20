@@ -103,5 +103,5 @@ if __name__ == '__main__':
         "Sortilèges": ['bliblablou'],
         "Attributs": {'courage':8,'intelligence':4,'loyauté':6,'ambition':5},
     }
-    ceremonie_repartition(joueur)
-    installation_salle_commune(joueur)
+
+    lancer_chapitre_2(joueur)
