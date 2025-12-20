@@ -1,6 +1,6 @@
 from poudelard.utils.input_utils import *
 from poudelard.univers.personnage import *
-from poudelard.chapitres.chapitre_1 import *
+from poudelard.univers.maison import *
 
 def rencontrer_amis(joueur) :
     printe('Vous montez à bord du Poudlard Express. Le train démarre lentement en direction du Nord...\nUn garçon roux entre dans votre compartiment, l’air amical\n— Salut ! Moi c’est Ron Weasley. Tu veux bien qu’on s’assoie ensemble ?\nQue répondez-vous ?\n1. Bien sûr, assieds-toi !\n2. Désolé, je préfère voyager seul.',1)
@@ -41,6 +41,35 @@ def rencontrer_amis(joueur) :
 def mot_de_bienvenue():
     printe("Le Professeur Dumbledore se lève de sa chaise en or pour prendre la parole :\nBienvenue ! Bienvenue pour une nouvelle année à Poudlard !\nAvant que nous commencions notre banquet, je voudrais dire\nquelques mots. Et les voici : Nigaud ! Grasdouble ! Bizarre ! Pincement !\nMerci ! ",1)
     input("Appuyez sur Entrée pour continuer...")
+
+
+def ceremonie_repartition(joueur):
+    questions = [
+        (
+            "Tu vois un ami en danger. Que fais-tu ?",
+            ["Je fonce l'aider", "Je réfléchis à un plan", "Je cherche de l’aide", "Je reste calme et j’observe"],
+            ["Gryffondor", "Serpentard", "Poufsouffle", "Serdaigle"]
+        ),
+        (
+            "Quel trait te décrit le mieux ?",
+            ["Courageux et loyal", "Rusé et ambitieux", "Patient et travailleur", "Intelligent et curieux"],
+            ["Gryffondor", "Serpentard", "Poufsouffle", "Serdaigle"]
+        ),
+        (
+            "Face à un défi difficile, tu...",
+            ["Fonces sans hésiter", "Cherches la meilleure stratégie", "Comptes sur tes amis", "Analyses le problème"],
+            ["Gryffondor", "Serpentard", "Poufsouffle", "Serdaigle"]
+        )
+    ]
+
+    printe("La cérémonie de répartition commence dans la Grande Salle...", 1)
+    printe("Le Choixpeau magique t’observe longuement avant de poser ses questions :", 1)
+    printe("", 1)
+    maison_attribuee = repartition_maison(joueur, questions)
+    joueur['Maison'] = maison_attribuee
+    printe(f"Le Choixpeau s’exclame : {maison_attribuee} !!!", 1)
+    printe(f"Tu rejoins les élèves de {maison_attribuee} sous les acclamations !", 1)
+
 if __name__ == '__main__':
 
     joueur = {
@@ -51,4 +80,4 @@ if __name__ == '__main__':
         "Sortilèges": ['bliblablou'],
         "Attributs": {'courage':8,'intelligence':4,'loyauté':6,'ambition':5},
     }
-    mot_de_bienvenue()
+    ceremonie_repartition(joueur)
