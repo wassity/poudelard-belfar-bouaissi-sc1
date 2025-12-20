@@ -167,7 +167,7 @@ if __name__ == "__main__":
     # introduction()
     # joueur = creer_personnage()
     # recevoir_lettre()
-    """
+
     joueur = {
         "Nom": "Blabla",
         "Prenom": "Glagla",
@@ -176,7 +176,7 @@ if __name__ == "__main__":
         "Sortilèges": [],
         "Attributs": {"courage": 2, "intelligence": 5, "loyauté": 2, "ambition": 2}
     }
-    """
+
     # rencontrer_hagrid(joueur)
     # acheter_fournitures(joueur)
     lancer_chapitre_1()
