@@ -70,6 +70,19 @@ def ceremonie_repartition(joueur):
     printe(f"Le Choixpeau s’exclame : {maison_attribuee} !!!", 1)
     printe(f"Tu rejoins les élèves de {maison_attribuee} sous les acclamations !", 1)
 
+
+def installation_salle_commune(joueur):
+    nom_maison = joueur["Maison"]
+    donnees_maisons = load_fichier("../data/maisons.json")#ne pas oublier de remetre bien pour le main
+    if nom_maison in donnees_maisons:
+        infos_maison = donnees_maisons[nom_maison]
+        printe("Vous suivez les préfets à travers les couloirs du château...",1)
+        input("Appuyez sur Entrée pour arriver devant l'entrée de la salle commune...")
+        printe(infos_maison["description"],1)
+        print(f"{infos_maison['message_installation']} ")
+        print(f"Les couleurs de votre maison : {infos_maison['couleurs']}")
+
+
 if __name__ == '__main__':
 
     joueur = {
@@ -81,3 +94,4 @@ if __name__ == '__main__':
         "Attributs": {'courage':8,'intelligence':4,'loyauté':6,'ambition':5},
     }
     ceremonie_repartition(joueur)
+    installation_salle_commune(joueur)

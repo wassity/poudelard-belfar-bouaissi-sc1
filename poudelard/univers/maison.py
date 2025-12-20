@@ -1,5 +1,5 @@
 from poudelard.utils.input_utils import *
-from personnage import *
+from poudelard.univers.personnage import *
 import random
 
 def actualiser_points_maison(maisons, nom_maison, points):
