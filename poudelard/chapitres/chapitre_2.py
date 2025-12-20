@@ -83,6 +83,16 @@ def installation_salle_commune(joueur):
         print(f"Les couleurs de votre maison : {infos_maison['couleurs']}")
 
 
+def lancer_chapitre_2(personnage):
+    rencontrer_amis(personnage)
+    mot_de_bienvenue()
+    ceremonie_repartition(personnage)
+    installation_salle_commune(personnage)
+    printe("\n Résumé de la fin du Chapitre 2 ",1)
+    afficher_personnage(personnage)
+    printe("\nFin du Chapitre 2 ! L'aventure commence vraiment, les cours vous attendent...",1)
+    input("Appuyez sur Entrée pour commencer le Chapitre 3...")
+
 if __name__ == '__main__':
 
     joueur = {
