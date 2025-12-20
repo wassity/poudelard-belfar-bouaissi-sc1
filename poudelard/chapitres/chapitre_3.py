@@ -39,6 +39,32 @@ def apprendre_sorts(joueur, chemin_fichier = "../data/sorts.json"):
     for sort in joueur["Sortilèges"]:
         printe(f"- {sort["nom"]} ({sort["type"]}) : {sort["description"]}",1)
 
+def quiz_magie(joueur, chemin_fichier="../data/quiz_magie.json"):
+    printe("Bienvenue au quiz de magie de Poudlard !",1)
+    printe("Réponds correctement aux 4 questions pour faire gagner des points à ta maison.\n", 1)
+
+    questions = load_fichier(chemin_fichier)
+    questions_tirees = []
+    compteur_questions = 0
+    score = 0
+
+    while compteur_questions < 4:
+        question = random.choice(questions)
+        if question not in questions_tirees:
+            compteur_questions += 1
+            printe(f"{compteur_questions}. {question["question"]}",1)
+            reponse = input("> ")
+            if reponse == question["reponse"]:
+                printe("Bonne réponse ! +25 points pour ta maison.", 1)
+                score += 25
+            else:
+                printe(f"Mauvaise réponse. La bonne réponse était : {question["reponse"]}",1)
+
+    printe(f"Score obtenu : {score} points", 1)
+
+    return score
+
+
 if __name__ == '__main__':
     joueur = {
         "Nom": 'babab',
@@ -49,3 +75,4 @@ if __name__ == '__main__':
         "Attributs": {'courage': 8, 'intelligence': 4, 'loyauté': 6, 'ambition': 5},
     }
     #apprendre_sorts(joueur)
+    #quiz_magie(joueur)
