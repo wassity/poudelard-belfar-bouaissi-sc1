@@ -60,6 +60,10 @@ def attraper_vifdor(e1, e2):
         e2['attrape_vifdor'] = True
         return e2
 
+def afficher_score(e1, e2):
+    printe("Score actuel :\n", 1)
+    printe(f"💙 {e1["nom"]} : {e1["score"]} points", 1)
+    printe(f"️❤️ {e2["nom"]} : {e2["score"]} points", 1)
 
 if __name__ == '__main__':
     joueur = {
@@ -86,6 +90,8 @@ if __name__ == '__main__':
     print(apparition_vifdor())
 
     print(attraper_vifdor(equipe4, equipe1))
+
+    afficher_score(equipe4, equipe1)
 
 
 
