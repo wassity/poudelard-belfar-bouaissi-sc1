@@ -170,8 +170,6 @@ if __name__ == '__main__':
     equipe3 = creer_equipe("Gryffondor", equipe_data, joueur = joueur)
     equipe4 = creer_equipe("Gryffondor", equipe_data, True, joueur)
 
-    # afficher_equipe('Gryffondor', equipe1)
-    """
     tentative_marque(equipe4, equipe1)
     print(equipe4)
     print(equipe1)
@@ -183,7 +181,7 @@ if __name__ == '__main__':
     afficher_score(equipe4, equipe1)
     afficher_equipe('Gryffondor',equipe1)
     print(joueur)
-    """
+
 
     match_quidditch(joueur, maisons)
 
