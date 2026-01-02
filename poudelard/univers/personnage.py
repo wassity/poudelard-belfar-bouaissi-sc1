@@ -16,7 +16,7 @@ def afficher_personnage(joueur):
     printe(f"Nom : {joueur['Nom']}",1)
     printe(f"Prenom : {joueur['Prenom']}",1)
     printe(f"Argent : {joueur['Argent']}",1)
-    printe(f"Inventaire : {joueur['Inventaire']}",1)
+    printe(f"Inventaire : {", ".join(joueur['Inventaire'])}",1)
     printe(f"Sortilèges : {joueur['Sortilèges']}",1)
     printe("Attributs :",1)
     printe(' - courage : ',0)

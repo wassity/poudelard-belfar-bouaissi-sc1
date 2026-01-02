@@ -65,12 +65,14 @@ def ceremonie_repartition(joueur):
     printe("", 1)
     maison_attribuee = repartition_maison(joueur, questions)
     printe("\nRésumé des scores :",1)
+
     scores_maisons = {
         "Gryffondor": 0,
         "Serpentard": 0,
         "Poufsouffle": 0,
         "Serdaigle": 0
     }
+
     for attribut in joueur["Attributs"]:
         if attribut == "courage":
             scores_maisons["Gryffondor"] = joueur["Attributs"][attribut] * 2
@@ -80,8 +82,10 @@ def ceremonie_repartition(joueur):
             scores_maisons["Poufsouffle"] = joueur["Attributs"][attribut] * 2
         elif attribut == "ambition":
             scores_maisons["Serpentard"] = joueur["Attributs"][attribut] * 2
+
     for maison, points in scores_maisons.items():  # C'est ici que ça plantait
         print(f"{maison} : {points} points")
+
     joueur['Maison'] = maison_attribuee
     printe(f"Le Choixpeau s’exclame : {maison_attribuee} !!!", 1)
     printe(f"Tu rejoins les élèves de {maison_attribuee} sous les acclamations !", 1)
@@ -101,11 +105,16 @@ def installation_salle_commune(joueur):
 
 def lancer_chapitre_2(personnage):
     rencontrer_amis(personnage)
+    print()
     mot_de_bienvenue()
+    print()
     ceremonie_repartition(personnage)
+    print()
     installation_salle_commune(personnage)
+    print()
     printe("\n Résumé de la fin du Chapitre 2 ",1)
     afficher_personnage(personnage)
+    print()
     printe("\nFin du Chapitre 2 ! L'aventure commence vraiment, les cours vous attendent...",1)
     input("Appuyez sur Entrée pour commencer le Chapitre 3...")
 

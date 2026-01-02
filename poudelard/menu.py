@@ -16,8 +16,9 @@ def lancer_choix_menu():
         "Poufsouffle": 0,
         "Serdaigle": 0
     }
-    afficher_menu_principal()
+
     while True:
+        afficher_menu_principal()
         choix = input("> ").strip()
         if choix == '1':
             joueur = lancer_chapitre_1()

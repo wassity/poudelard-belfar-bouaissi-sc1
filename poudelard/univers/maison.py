@@ -22,7 +22,9 @@ def afficher_maison_gagnante(maisons):
         elif maisons[maison] >=  max_points:
             gagnantes.append(maison)
 
-    return gagnantes
+    maison_gagnante = random.choice(gagnantes)
+
+    return maison_gagnante
 
 def repartition_maison(joueur, questions):
     scores_maisons = {
@@ -50,7 +52,7 @@ def repartition_maison(joueur, questions):
                 scores_maisons[maison] += 3
         print()
 
-    maison_du_joueur = random.choice(afficher_maison_gagnante(scores_maisons))
+    maison_du_joueur = afficher_maison_gagnante(scores_maisons)
     return maison_du_joueur
 
 

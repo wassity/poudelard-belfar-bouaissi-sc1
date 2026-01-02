@@ -71,6 +71,7 @@ def lancer_chapitre_3(personnage, maisons):
     printe(f"La maison actuellement en tête est : {afficher_maison_gagnante(maisons)}", 1)
     print()
     afficher_personnage(personnage)
+    input("Appuyez sur Entrée pour commencer le Chapitre 4...")
 
 
 if __name__ == '__main__':
