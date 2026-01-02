@@ -112,14 +112,14 @@ python main.py
 
 Répartition des taches moitié/moitié sur chaque fichier
 
-### 🧙 Mohammed BELFAR
+### Mohammed BELFAR
 
 -   Assemblage des niveaux (`main.py`, `menu.py`)
 -   Moitié des fichiers outils de base
 -   Moitié des Chapitres 1, 2, 3 et 4
 -   Tests & validation des scénarios
 
-### 🧙 Malik BOUAISSI
+### Malik BOUAISSI
 
 -   L'autre moitié des fichiers outils de base
 -   L'autre moitié des Chapitres 1, 2, 3 et 4
