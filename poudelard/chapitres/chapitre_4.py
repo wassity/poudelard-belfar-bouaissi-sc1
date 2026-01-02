@@ -30,14 +30,14 @@ def tentative_marque(equipe_attaque, equipe_defense, joueur_est_joueur=False):
         equipe_attaque['a_marque'] += 1
 
         if joueur_est_joueur == True:
-            print(f"{equipe_attaque["joueurs"][0]} marque un but pour {equipe_attaque["nom"]} ! (+10 points)")
+            print(f"🥅 {equipe_attaque["joueurs"][0]} marque un but pour {equipe_attaque["nom"]} ! (+10 points)")
         else:
             index_joueur = random.randint(1, 6)
-            print(f"{equipe_attaque["joueurs"][index_joueur]} marque un but pour {equipe_attaque["nom"]} ! (+10 points)")
+            print(f"🥅 {equipe_attaque["joueurs"][index_joueur]} marque un but pour {equipe_attaque["nom"]} ! (+10 points)")
 
     else:
         equipe_defense['a_stoppe'] += 1
-        print(f"{equipe_defense["nom"]} bloque l’attaque !")
+        print(f"❌ {equipe_defense["nom"]} bloque l’attaque !")
 
 def apparition_vifdor():
     proba_vifdor = random.randint(1, 6)
@@ -82,7 +82,7 @@ def  match_quidditch(joueur, maisons):
         maisons_possibles.remove(maison_joueur)
     maison_adverse = random.choice(maisons_possibles)
 
-    printe(f"\nMatch de Quidditch : {maison_joueur} vs {maison_adverse} !", 1)
+    printe(f"\n⚔️ Match de Quidditch : {maison_joueur} vs {maison_adverse} !", 1)
 
     equipe_joueur = creer_equipe(maison_joueur, data_equipes[maison_joueur]['joueurs'], est_joueur=True, joueur=joueur)
     equipe_adverse = creer_equipe(maison_adverse, data_equipes[maison_adverse]['joueurs'], est_joueur=False)
@@ -117,12 +117,12 @@ def  match_quidditch(joueur, maisons):
 
     if equipe_joueur['score'] > equipe_adverse['score']:
         vainqueur = equipe_joueur['nom']
-        printe(f"VICTOIRE ! {maison_joueur} remporte le match !", 1)
+        printe(f"👍 VICTOIRE ! {maison_joueur} remporte le match !", 1)
     elif equipe_adverse['score'] > equipe_joueur['score']:
         vainqueur = equipe_adverse['nom']
-        printe(f"DÉFAITE... {maison_adverse} remporte le match.", 1)
+        printe(f"👎 DÉFAITE... {maison_adverse} remporte le match.", 1)
     else:
-        printe("MATCH NUL ! Une égalité parfaite.", 1)
+        printe("🟰 MATCH NUL ! Une égalité parfaite.", 1)
     printe(f"\n+500 points pour {vainqueur} !", 1)
     actualiser_points_maison(maisons, vainqueur, 500)
 
@@ -132,13 +132,14 @@ def lancer_chapitre4_quidditch(joueur, maisons):
     match_quidditch(joueur, maisons)
     print()
     printe("Fin du Chapitre 4 ! Quelle performance incroyable sur le terrain !",1)
-    printe(" RÉSULTATS DE LA COUPE DES QUATRE MAISONS",1)
-    print(afficher_maison_gagnante(maisons))
+    printe("\nRÉSULTATS DE LA COUPE DES QUATRE MAISONS",1)
+    printe("VAINQUEUR : ",0 )
+    printe(afficher_maison_gagnante(maisons),1)
     print()
-    printe("\n État final de votre sorcier ",1)
+    printe("\nÉtat final de votre sorcier ",1)
     afficher_personnage(joueur)
     print()
-    printe("Bravo vous etes arrivés à la fin du jeu, appuyez sur Entrée pour revenir au Menu Principal", 1)
+    printe("Bravo vous êtes arrivés à la fin du jeu, appuyez sur Entrée pour revenir au Menu Principal", 1)
     input()
 
 if __name__ == '__main__':

@@ -6,8 +6,8 @@ from utils.input_utils import *
 
 
 def afficher_menu_principal():
-    print('1. Lancer le Chapitre 1 – L’arrivée dans le monde magique.')
-    print("2. Quitter le jeu.")
+    printe('1. Lancer le Chapitre 1 – L’arrivée dans le monde magique.',1)
+    printe("2. Quitter le jeu.",1)
 
 def lancer_choix_menu():
     maisons = {

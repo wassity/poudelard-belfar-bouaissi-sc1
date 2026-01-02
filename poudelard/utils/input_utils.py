@@ -73,7 +73,7 @@ def load_fichier(chemin_fichier):
 
 def printe(texte,t):
     if t == 1:
-        texte += "\n"
+        texte += "\n\n"
     for caractere in texte:
         sys.stdout.write(caractere)
         sys.stdout.flush()

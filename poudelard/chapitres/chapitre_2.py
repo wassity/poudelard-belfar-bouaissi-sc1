@@ -1,7 +1,7 @@
 from poudelard.univers.maison import *
 
 def rencontrer_amis(joueur) :
-    printe('Vous montez à bord du Poudlard Express. Le train démarre lentement en direction du Nord...\nUn garçon roux entre dans votre compartiment, l’air amical\n— Salut ! Moi c’est Ron Weasley. Tu veux bien qu’on s’assoie ensemble ?\nQue répondez-vous ?\n1. Bien sûr, assieds-toi !\n2. Désolé, je préfère voyager seul.',1)
+    printe('🚂 Vous montez à bord du Poudlard Express. Le train démarre lentement en direction du Nord...\nUn garçon roux entre dans votre compartiment, l’air amical\n— Salut ! Moi c’est Ron Weasley. Tu veux bien qu’on s’assoie ensemble ?\nQue répondez-vous ?\n1. Bien sûr, assieds-toi !\n2. Désolé, je préfère voyager seul.',1)
     a=input('Votre choix :').strip()
     if a=='1':
         joueur['Attributs']['loyauté']+=1
@@ -100,7 +100,7 @@ def installation_salle_commune(joueur):
         input("Appuyez sur Entrée pour arriver devant l'entrée de la salle commune...")
         printe(infos_maison["description"],1)
         print(f"{infos_maison['message_installation']} ")
-        print(f"Les couleurs de votre maison : {", ".join(infos_maison['couleurs'])}")
+        print(f"🎨 Les couleurs de votre maison : {", ".join(infos_maison['couleurs'])}")
 
 
 def lancer_chapitre_2(personnage):
