@@ -66,7 +66,6 @@ def demander_nombre(message, min_val=None, max_val=None):
     return int(nombre)
 
 def load_fichier(chemin_fichier):
-
     with open(chemin_fichier, "r", encoding='utf-8') as fichier:
         contenu = json.load(fichier)
     return contenu
