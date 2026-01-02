@@ -71,30 +71,54 @@ def afficher_equipe(maison, equipe):
          printe(f" - {equipe['joueurs'][i]}\n",1)
 
 def  match_quidditch(joueur, maisons):
-    equipes = load_fichier("../data/equipes_quidditch.json")
+    data_equipes = load_fichier("data/equipes_quidditch.json")
+    maison_joueur = joueur.get("Maison")
+    maisons_possibles = ["Gryffondor", "Serpentard", "Poufsouffle", "Serdaigle"]
+    if maison_joueur in maisons_possibles:
+        maisons_possibles.remove(maison_joueur)
+    maison_adverse = random.choice(maisons_possibles)
+    printe(f"\nMatch de Quidditch : {maison_joueur} vs {maison_adverse} !", 1)
+    equipe_joueur = creer_equipe(maison_joueur, data_equipes[maison_joueur]['joueurs'], est_joueur=True, joueur=joueur)
+    equipe_adverse = creer_equipe(maison_adverse, data_equipes[maison_adverse]['joueurs'], est_joueur=False)
+    afficher_equipe(maison_joueur, equipe_joueur)
+    afficher_equipe(maison_adverse, equipe_adverse)
+    printe(f"\nTu joues pour {maison_joueur} en tant qu'Attrapeur !", 1)
+    input("\nAppuyez sur Entrée pour lancer le match...")
+    match = True
+    for i in range(20):
+        if match == False:
+            break
+        print(f"\n--- TOUR {i + 1} ---")
+        tentative_marque(equipe_joueur, equipe_adverse, joueur_est_joueur=True)
+        tentative_marque(equipe_adverse, equipe_joueur, joueur_est_joueur=False)
+        afficher_score(equipe_joueur, equipe_adverse)
+        if apparition_vifdor():
+            printe("///////// LE VIF D'OR APPARAÎT ! //////////", 1)
+            equipe_vifdor = attraper_vifdor(equipe_joueur, equipe_adverse)
+            printe(f"L'équipe qui l'attrappe est {equipe_vifdor["nom"]}",1)
+            match = False
+        if match:
+            input("Appuyez sur Entrée pour passer au tour suivant...")
+    printe("FIN DU MATCH", 1)
+    afficher_score(equipe_joueur, equipe_adverse)
+    if equipe_joueur['score'] > equipe_adverse['score']:
+        vainqueur = equipe_joueur['nom']
+        printe(f"VICTOIRE ! {maison_joueur} remporte le match !", 1)
+    elif equipe_adverse['score'] > equipe_joueur['score']:
+        vainqueur = equipe_adverse['nom']
+        printe(f"DÉFAITE... {maison_adverse} remporte le match.", 1)
+    else:
+        printe("MATCH NUL ! Une égalité parfaite.", 1)
+    printe(f"\n+500 points pour {vainqueur} !", 1)
+    actualiser_points_maison(maisons, vainqueur, 500)
 
-    maison_joueur = joueur["Maison"]
-
-    liste_maisons = []
-    for maison in equipes:
-        if maison != maison_joueur:
-            liste_maisons.append(maison)
-
-    maison_adverse = random.choice(liste_maisons)
-
-    equipe_joueur
-
-
-
-
-
-
+    input("\nAppuyez sur Entrée pour terminer le match...")
 
 def lancer_chapitre4_quidditch(joueur, maisons):
     match_quidditch(joueur, maisons)
     printe("Fin du Chapitre 4 ! Quelle performance incroyable sur le terrain !",1)
     printe(" RÉSULTATS DE LA COUPE DES QUATRE MAISONS",1)
-    afficher_maison_gagnante(maisons)
+    print(afficher_maison_gagnante(maisons))
     printe("\n État final de votre sorcier ",1)
     afficher_personnage(joueur)
 
@@ -108,6 +132,14 @@ if __name__ == '__main__':
         "Sortilèges": ['bliblablou'],
         "Attributs": {'courage': 8, 'intelligence': 4, 'loyauté': 6, 'ambition': 5},
         "Maison": "Gryffondor"
+    }
+
+    maisons = {
+        "Algérie": 0,
+        "Gryffondor": 0,
+        "Serpentard": 0,
+        "Poufsouffle": 0,
+        "Serdaigle": 0
     }
 
     equipes = load_fichier("../data/equipes_quidditch.json")
@@ -134,7 +166,7 @@ if __name__ == '__main__':
     print(joueur)
     """
 
-    match_quidditch(joueur, None)
+    match_quidditch(joueur, maisons)
 
 
 

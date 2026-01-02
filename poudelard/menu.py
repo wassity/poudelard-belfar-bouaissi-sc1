@@ -25,6 +25,8 @@ def lancer_choix_menu():
             lancer_chapitre_2(joueur)
             print()
             lancer_chapitre_3(joueur, maisons)
+            print()
+            lancer_chapitre4_quidditch(joueur, maisons)
         elif choix == '2':
             printe("Au revoir, jeune sorcier !",1)
             exit()
