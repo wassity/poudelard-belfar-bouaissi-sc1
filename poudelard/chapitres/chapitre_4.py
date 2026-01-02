@@ -39,6 +39,14 @@ def tentative_marque(equipe_attaque, equipe_defense, joueur_est_joueur=False):
         equipe_defense['a_stoppe'] += 1
         print(f"{equipe_defense["nom"]} bloque l’attaque !")
 
+def apparition_vifdor():
+    proba_vifdor = random.randint(1, 6)
+
+    if proba_vifdor == 6:
+        return True
+    else:
+        return False
+
 
 if __name__ == '__main__':
     joueur = {
@@ -61,6 +69,8 @@ if __name__ == '__main__':
     tentative_marque(equipe4, equipe1)
     print(equipe4)
     print(equipe1)
+
+    print(apparition_vifdor())
 
 
 
