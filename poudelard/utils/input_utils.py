@@ -9,6 +9,7 @@ def demander_texte(message):
     resultat.strip()
     while resultat=='' :
         resultat = str(input(message))
+        resultat.strip()
     return resultat
 
 def demander_choix(message, options):
