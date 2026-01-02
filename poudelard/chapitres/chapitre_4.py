@@ -22,6 +22,24 @@ def creer_equipe(maison, equipe_data, est_joueur=False, joueur=None):
 
     return equipe
 
+def tentative_marque(equipe_attaque, equipe_defense, joueur_est_joueur=False):
+    proba_but = random.randint(1, 10)
+
+    if proba_but >= 6:
+        equipe_attaque['score'] += 10
+        equipe_attaque['a_marque'] += 1
+
+        if joueur_est_joueur == True:
+            print(f"{equipe_attaque["joueurs"][0]} marque un but pour {equipe_attaque["nom"]} ! (+10 points)")
+        else:
+            index_joueur = random.randint(1, 6)
+            print(f"{equipe_attaque["joueurs"][index_joueur]} marque un but pour {equipe_attaque["nom"]} ! (+10 points)")
+
+    else:
+        equipe_defense['a_stoppe'] += 1
+        print(f"{equipe_defense["nom"]} bloque l’attaque !")
+
+
 if __name__ == '__main__':
     joueur = {
         "Nom": 'babab',
@@ -40,10 +58,10 @@ if __name__ == '__main__':
     equipe3 = creer_equipe("Gryffondor", equipe_data, joueur = joueur)
     equipe4 = creer_equipe("Gryffondor", equipe_data, True, joueur)
 
-    print(equipe1)
-    print(equipe2)
-    print(equipe3)
+    tentative_marque(equipe4, equipe1)
     print(equipe4)
+    print(equipe1)
+
 
 
 
