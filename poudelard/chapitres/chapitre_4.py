@@ -47,6 +47,19 @@ def apparition_vifdor():
     else:
         return False
 
+def attraper_vifdor(e1, e2):
+    equipe_gagnante = random.choice([e1, e2])
+
+    if equipe_gagnante == e1:
+        e1['score'] += 150
+        e1['attrape_vifdor'] = True
+        return e1
+
+    elif equipe_gagnante == e2:
+        e2['score'] += 150
+        e2['attrape_vifdor'] = True
+        return e2
+
 
 if __name__ == '__main__':
     joueur = {
@@ -71,6 +84,8 @@ if __name__ == '__main__':
     print(equipe1)
 
     print(apparition_vifdor())
+
+    print(attraper_vifdor(equipe4, equipe1))
 
 
 
