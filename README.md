@@ -2,11 +2,11 @@
 
 ## 1. Présentation Générale
 
-## 📝 Description
+##  Description
 
-Bienvenue dans un jeu narratif interactif codé en **Python** 🐍 basé sur le thème
+Bienvenue dans un jeu narratif interactif codé en **Python**  basé sur le thème
 d'Harry Potter où on accompagne un jeune sorcier lors de sa **première année à Poudelard**
-🏰.\
+.\
 Les choix de l'utilisateur influencent sa maison, ses attributs et son parcours.
 
 ------------------------------------------------------------------------
@@ -40,38 +40,38 @@ python main.py
 
 ------------------------------------------------------------------------
 
-## ✨ Fonctionnalités Principales
+##  Fonctionnalités Principales
 
-### 🧍 Création de Personnage
+###  Création de Personnage
 
 -   Personnalisation du **nom** et **prénom**
 -   Définition des attributs :
-    -   💪 Courage
-    -   🧠 Intelligence
-    -   🤝 Loyauté
-    -   🔥 Ambition
+    -    Courage
+    -    Intelligence
+    -    Loyauté
+    -    Ambition
 
-### 💾 Sauvegarde & Chargement (JSON)
+###  Sauvegarde & Chargement (JSON)
 
 -   Gestion de :
-    -   🎒 Inventaire
-    -   ✨ Sorts
-    -   🐾 Animaux de compagnie
+    -    Inventaire
+    -    Sorts
+    -    Animaux de compagnie
 
 -   Extraction de données stockées dans des fichiers externes JSON
 
-### 📖 Aventure Narrative
+###  Aventure Narrative
 
--   **Chapitre 1** : 📨 Reception de la lettre de Poudelard, rencontre avec Hagrid,
+-   **Chapitre 1** :  Reception de la lettre de Poudelard, rencontre avec Hagrid,
     achats sur le Chemin de Traverse
--   **Chapitre 2** : 🚆 Voyage dans le Poudlard Express (interactions avec Ron, Hermione,
+-   **Chapitre 2** :  Voyage dans le Poudlard Express (interactions avec Ron, Hermione,
     Drago) et Cérémonie de répartition de maison
--   **Chapitre 3** : ⚗️ Apprentissage aléatoire de sortilèges et Quiz
+-   **Chapitre 3** :  Apprentissage aléatoire de sortilèges et Quiz
     de magie interactif
--   **Chapitre 4** : 🏆 Simulation complète d'un match de Quidditch
+-   **Chapitre 4** :  Simulation complète d'un match de Quidditch
     (rôle d'Attrapeur, gestion des scores, capture du Vif d'Or)
 
-### 🏰 Gestion des Maisons
+###  Gestion des Maisons
 
 -   Système dynamique de points évoluant selon les décisions et les résultats du match
 -   Les décisions influencent votre maison
@@ -80,26 +80,26 @@ python main.py
 
 ## 2. Journal de Bord
 
-### 🧱 Semaine 1 --- Fondations
+###  Semaine 1 --- Fondations
 
 -   Mise en place de l'architecture du projet et du dépôt Git.
 -   Implémentation du fichier utils/input_utils.py afin de créer des outils qui sécurisent toutes les saisies.
--   Fonction spéciale `printe` qui rend le jeux plus réel et plus sympa
+-   Fonction spéciale `printe` qui permet de choisir si on veut une impression plus aérée a l'écran ou print à la ligne avec un simple argument
 -   Développement du Chapitre 1 et du système de création de personnage (univers/personnage.py)
 
-### 🏰 Semaine 2 --- Maisons & Voyage
+###  Semaine 2 --- Maisons & Voyage
 
 -   Création de la logique de répartition des maisons (`univers/maison.py`).
 -   Implémentation du Chapitre 2 (Poudlard Express et Choixpeau).
 -   Intégration du fichier `data/maisons.json`
 
-### ✨ Semaine 3 --- Magie & Choix du Quidditch
+###  Semaine 3 --- Magie & Choix du Quidditch
 
 -   Développement du Chapitre 3 : système d'apprentissage de sorts et lecture du fichier `data/sorts.json`
 -   Création du Quiz de magie.
 -   Dépôt intermédiaire validé ✅
 
-### 🏁 Semaine 4 --- Finalisation
+###  Semaine 4 --- Finalisation
 
 -   Implémentation du Chapitre 4 : Moteur de jeu pour le Quidditch (attaques, défense, Vif d'Or).
 -   Tests globaux & nettoyage du code
@@ -108,7 +108,7 @@ python main.py
 
 ------------------------------------------------------------------------
 
-## 👥 Répartition des Tâches
+##  Répartition des Tâches
 
 Répartition des taches moitié/moitié sur chaque fichier
 
@@ -131,7 +131,7 @@ Répartition des taches moitié/moitié sur chaque fichier
 
 ## 3.️ Contrôle, Tests et Validation
 
-### 🔐 Gestion des Entrées et Erreurs
+###  Gestion des Entrées et Erreurs
 
 Le fichier `utils/input_utils.py` permet d'éviter les erreurs de saisie de l'utilisateur :
 -   **Saisie de texte `demander_texte()` :** Utilisation de .strip() pour nettoyer les espaces. Une boucle while empêche la validation de chaînes vides.
@@ -142,23 +142,23 @@ Menus `demander_choix` :
 
 ------------------------------------------------------------------------
 
-## 🐛 Bugs connus
+##  Bugs connus
 
-✅ Bugs connus À ce jour, aucun bug bloquant n'a été identifié.
+✅ Aucun bug bloquant n'a été identifié.
 
 ------------------------------------------------------------------------
 
-## 🧪 Stratégies de Test
+##  Stratégies de Test
 
-### 🧩 Tests Unitaires
+###  Tests Unitaires
 
 - Vérification individuelle des fonctions du dossier utils (par ex: entrer "aaa" quand un nombre est attendu).
 
-### 💻 Environnement de Test pour chaque chapitre
+###  Environnement de Test pour chaque chapitre
 
 - `if __name__ == '__main__':` à chaque Chapitre afin de s'assurer de la bonne fonctionalité de chacune des fonctions
 
-### 🔗 Tests d'Intégration
+###  Tests d'Intégration
 
 -   **Chapitre 1** : Tentative d'achat sans argent suffisant -> Vérification du Game Over.
 -   **Chapitre 2** : Vérification que les choix dans le train modifient bien les attributs (Courage, etc.) via afficher_personnage.
