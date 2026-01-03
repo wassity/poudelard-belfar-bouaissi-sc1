@@ -129,4 +129,5 @@ if __name__ == '__main__':
         "Attributs": {'courage':8,'intelligence':4,'loyauté':6,'ambition':5},
     }
 
-    print(ceremonie_repartition(joueur))
+    rencontrer_amis(joueur)
+    afficher_personnage(joueur)

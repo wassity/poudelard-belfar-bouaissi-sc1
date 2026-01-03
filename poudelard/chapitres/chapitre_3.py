@@ -92,4 +92,3 @@ if __name__ == '__main__':
         "Serdaigle": 0
     }
 
-    lancer_chapitre_3(joueur, maisons)

@@ -46,9 +46,7 @@ if __name__ == '__main__':
         "Sortilèges": ['bliblablou'],
         "Attributs": {'courage':8,'intelligence':4,'loyauté':6,'ambition':5},
     }
-
+    initialiser_personnage('malik', 'bouaissi', joueur["Attributs"])
     afficher_personnage(joueur)
-
     print(modifier_argent(joueur, -2))
-
     print(ajouter_objet(joueur, 'Inventaire','hiuihjh'))

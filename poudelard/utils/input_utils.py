@@ -76,5 +76,5 @@ def printe(texte,t):
     print(texte,end='')
 
 if __name__ == '__main__':
-    demander_texte("Question de test :")
+    demander_nombre("nombre : ",10,20)
 
