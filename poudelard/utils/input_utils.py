@@ -5,7 +5,7 @@ def demander_texte(message):
 
     resultat = str(input(message))
     resultat.strip()
-    while resultat=='' or resultat is not str:
+    while resultat=='' or resultat is int:
         printe("Veuillez entrer une réponse valide :",0)
         resultat = str(input(message))
         resultat.strip()
@@ -76,5 +76,5 @@ def printe(texte,t):
     print(texte,end='')
 
 if __name__ == '__main__':
-    demander_texte("Question de test")
+    demander_texte("Question de test :")
 
