@@ -5,7 +5,8 @@ def demander_texte(message):
 
     resultat = str(input(message))
     resultat.strip()
-    while resultat=='' :
+    while resultat=='' or resultat is not str:
+        printe("Veuillez entrer une réponse valide :",0)
         resultat = str(input(message))
         resultat.strip()
     return resultat
@@ -75,9 +76,5 @@ def printe(texte,t):
     print(texte,end='')
 
 if __name__ == '__main__':
-    print()
-
-    x = load_fichier("../data/inventaire.json")
-    print(type(x))
-
+    demander_texte("Question de test")
 
