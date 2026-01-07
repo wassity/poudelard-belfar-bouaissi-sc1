@@ -83,7 +83,7 @@ def ceremonie_repartition(joueur):
         elif attribut == "ambition":
             scores_maisons["Serpentard"] = joueur["Attributs"][attribut] * 2
 
-    for maison, points in scores_maisons.items():  # C'est ici que ça plantait
+    for maison, points in scores_maisons.items():
         print(f"{maison} : {points} points")
 
     joueur['Maison'] = maison_attribuee
@@ -93,7 +93,7 @@ def ceremonie_repartition(joueur):
 
 def installation_salle_commune(joueur):
     nom_maison = joueur["Maison"]
-    donnees_maisons = load_fichier("data/maisons.json")#ne pas oublier de remetre bien pour le main
+    donnees_maisons = load_fichier("data/maisons.json")
     if nom_maison in donnees_maisons:
         infos_maison = donnees_maisons[nom_maison]
         printe("Vous suivez les préfets à travers les couloirs du château...",1)
